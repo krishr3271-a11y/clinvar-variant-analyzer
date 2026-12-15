@@ -1,0 +1,83 @@
+metric,category,value
+records,,6784
+alleles,,6784
+snv_count,,2195
+indel_count,,4570
+variant_type,SNV,2195
+variant_type,INSERTION,1392
+variant_type,DELETION,3000
+variant_type,MNV,19
+variant_type,COMPLEX,178
+variant_type,SYMBOLIC,0
+variant_type,NO_ALT,0
+transitions,,884
+transversions,,1311
+ti_tv_ratio,,0.674
+substitution,A>C,81
+substitution,A>G,124
+substitution,A>T,166
+substitution,C>A,242
+substitution,C>G,137
+substitution,C>T,338
+substitution,G>A,335
+substitution,G>C,115
+substitution,G>T,281
+substitution,T>A,180
+substitution,T>C,87
+substitution,T>G,109
+af_bin,< 0.01% (ultra-rare),185
+af_bin,0.01–0.1%,4
+af_bin,0.1–1% (rare),0
+af_bin,1–5% (low frequency),0
+af_bin,5–50% (common),0
+af_bin,≥ 50%,0
+af_bin,No AF data,6595
+mean_af,,0.000022
+mean_qual,,NA
+clinical_significance,Pathogenic,6321
+clinical_significance,Likely pathogenic,462
+clinical_significance,Pathogenic/Likely pathogenic,1
+review_stars,0,0
+review_stars,1,0
+review_stars,2,0
+review_stars,3,6784
+review_stars,4,0
+gene,BRCA2,2730
+gene,BRCA1,2286
+gene,MLH1,547
+gene,MSH2,455
+gene,LOC126862571,403
+gene,MSH6,176
+gene,CDH1,153
+gene,PTEN,136
+gene,ATM,106
+gene,TP53,77
+gene,APC,52
+gene,PMS2,50
+gene,C11orf65,45
+gene,PALB2,16
+gene,LOC106721785,1
+molecular_consequence,frameshift_variant,4152
+molecular_consequence,intron_variant,2059
+molecular_consequence,nonsense,1708
+molecular_consequence,non-coding_transcript_variant,1212
+molecular_consequence,5_prime_UTR_variant,712
+molecular_consequence,missense_variant,525
+molecular_consequence,splice_donor_variant,221
+molecular_consequence,splice_acceptor_variant,204
+molecular_consequence,3_prime_UTR_variant,94
+molecular_consequence,initiator_codon_variant,44
+molecular_consequence,synonymous_variant,28
+molecular_consequence,inframe_indel,18
+molecular_consequence,inframe_deletion,16
+molecular_consequence,stop_lost,12
+molecular_consequence,inframe_insertion,4
+chromosome,2,631
+chromosome,3,547
+chromosome,5,52
+chromosome,7,50
+chromosome,10,136
+chromosome,11,106
+chromosome,13,2730
+chromosome,16,169
+chromosome,17,2363

@@ -1,0 +1,146 @@
+metric,category,value
+records,,4621994
+alleles,,4621994
+snv_count,,4290019
+indel_count,,317825
+variant_type,SNV,4290019
+variant_type,INSERTION,101152
+variant_type,DELETION,206832
+variant_type,MNV,12808
+variant_type,COMPLEX,9841
+variant_type,SYMBOLIC,0
+variant_type,NO_ALT,1342
+transitions,,2689448
+transversions,,1600536
+ti_tv_ratio,,1.680
+substitution,A>C,145710
+substitution,A>G,461623
+substitution,A>T,128543
+substitution,C>A,260629
+substitution,C>G,268308
+substitution,C>T,886671
+substitution,G>A,884319
+substitution,G>C,266518
+substitution,G>T,259870
+substitution,T>A,126271
+substitution,T>C,456835
+substitution,T>G,144687
+af_bin,< 0.01% (ultra-rare),708839
+af_bin,0.01–0.1%,224751
+af_bin,0.1–1% (rare),100317
+af_bin,1–5% (low frequency),41384
+af_bin,5–50% (common),55751
+af_bin,≥ 50%,20311
+af_bin,No AF data,3470641
+mean_af,,0.024131
+mean_qual,,NA
+clinical_significance,Uncertain significance,2392521
+clinical_significance,Likely benign,1143487
+clinical_significance,Not reported,243100
+clinical_significance,Benign,193182
+clinical_significance,Pathogenic,190289
+clinical_significance,Conflicting classifications of pathogenicity,184266
+clinical_significance,Likely pathogenic,132300
+clinical_significance,Benign/Likely benign,84594
+clinical_significance,Pathogenic/Likely pathogenic,45836
+clinical_significance,not provided,6630
+clinical_significance,drug response,1885
+clinical_significance,other,1516
+clinical_significance,no classification for the single variant,661
+clinical_significance,risk factor,347
+clinical_significance,association,330
+clinical_significance,no classifications from unflagged records,140
+clinical_significance,Uncertain significance/Uncertain risk allele,138
+clinical_significance,Affects,133
+clinical_significance,Likely risk allele,86
+clinical_significance,VUS-mid,86
+clinical_significance,VUS-high,82
+clinical_significance,"Pathogenic, low penetrance",78
+clinical_significance,"Likely pathogenic, low penetrance",58
+clinical_significance,protective,44
+clinical_significance,Uncertain risk allele,36
+clinical_significance,Uncertain significance/VUS-high,34
+clinical_significance,VUS-low,31
+clinical_significance,Uncertain significance/VUS-mid,15
+clinical_significance,Likely pathogenic/Likely risk allele,14
+clinical_significance,confers sensitivity,11
+clinical_significance,Uncertain significance/VUS-low,9
+clinical_significance,"Likely pathogenic/Pathogenic, low penetrance",8
+clinical_significance,"Pathogenic/Likely pathogenic/Pathogenic, low penetrance",8
+clinical_significance,Pathogenic/Likely risk allele,8
+clinical_significance,"Pathogenic/Pathogenic, low penetrance",7
+clinical_significance,Pathogenic/Likely pathogenic/Likely risk allele,5
+clinical_significance,Established risk allele,4
+clinical_significance,"Likely pathogenic/Likely pathogenic, low penetrance",4
+clinical_significance,association not found,4
+clinical_significance,"Pathogenic/Likely pathogenic, low penetrance",3
+clinical_significance,"Pathogenic/Likely pathogenic/Pathogenic, low penetrance/Established risk allele",2
+clinical_significance,Pathogenic/Likely pathogenic/Established risk allele,1
+clinical_significance,"Pathogenic/Likely pathogenic/Likely pathogenic, low penetrance",1
+review_stars,0,107346
+review_stars,1,3480306
+review_stars,2,768206
+review_stars,3,22985
+review_stars,4,51
+gene,TTN,41550
+gene,TTN-AS1,23795
+gene,BRCA2,21773
+gene,ATM,19607
+gene,NF1,17762
+gene,APC,17212
+gene,BRCA1,15422
+gene,NEB,12853
+gene,TSC2,12720
+gene,RYR1,11404
+gene,POLE,11303
+gene,MSH6,10787
+gene,DMD,10419
+gene,RYR2,10240
+gene,USH2A,10158
+molecular_consequence,missense_variant,2605286
+molecular_consequence,intron_variant,1040320
+molecular_consequence,synonymous_variant,805975
+molecular_consequence,non-coding_transcript_variant,549238
+molecular_consequence,frameshift_variant,169944
+molecular_consequence,5_prime_UTR_variant,165470
+molecular_consequence,3_prime_UTR_variant,129394
+molecular_consequence,nonsense,114349
+molecular_consequence,splice_donor_variant,63110
+molecular_consequence,splice_acceptor_variant,52481
+molecular_consequence,inframe_deletion,20625
+molecular_consequence,inframe_insertion,8921
+molecular_consequence,initiator_codon_variant,7186
+molecular_consequence,inframe_indel,5384
+molecular_consequence,stop_lost,1898
+chromosome,1,416989
+chromosome,2,403564
+chromosome,3,252946
+chromosome,4,164707
+chromosome,5,223579
+chromosome,6,207542
+chromosome,7,224929
+chromosome,8,156332
+chromosome,9,204603
+chromosome,10,172839
+chromosome,11,269266
+chromosome,12,212955
+chromosome,13,90769
+chromosome,14,146699
+chromosome,15,160209
+chromosome,16,238959
+chromosome,17,279157
+chromosome,18,76980
+chromosome,19,262941
+chromosome,20,99951
+chromosome,21,51937
+chromosome,22,100038
+chromosome,X,200215
+chromosome,Y,701
+chromosome,MT,3136
+chromosome,NT_113889.1,1
+chromosome,NT_113891.3,1
+chromosome,NT_187576.1,1
+chromosome,NT_187633.1,20
+chromosome,NT_187661.1,11
+chromosome,NT_187693.1,16
+chromosome,NW_009646201.1,1

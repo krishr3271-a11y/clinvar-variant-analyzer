@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "BRCA1/2 pathogenic (ClinVar)",
+      "request": "launch",
+      "mainClass": "org.vcfanalyzer.VcfAnalyzer",
+      "vmArgs": "-Xmx1g",
+      "args": "-i data/clinvar.vcf.gz -g BRCA1,BRCA2 -s pathogenic,likely_pathogenic --csv reports/brca.csv --html reports/brca.html --stats-csv reports/brca_stats.csv"
+    },
+    {
+      "type": "java",
+      "name": "Test fixture (no download needed)",
+      "request": "launch",
+      "mainClass": "org.vcfanalyzer.VcfAnalyzer",
+      "args": "-i src/test/resources/test.vcf --html reports/test.html"
+    },
+    {
+      "type": "java",
+      "name": "Custom arguments",
+      "request": "launch",
+      "mainClass": "org.vcfanalyzer.VcfAnalyzer",
+      "vmArgs": "-Xmx1g",
+      "args": "${command:SpecifyProgramArgs}"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Build and test
+        run: mvn -B package
+      - name: Smoke test on the test fixture
+        run: java -jar target/vcf-analyzer.jar -i src/test/resources/test.vcf -g BRCA1,BRCA2 -s pathogenic,likely_pathogenic

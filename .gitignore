@@ -1,0 +1,21 @@
+# Build output
+target/
+lib/
+*.class
+
+# Downloaded data (large; fetch with scripts/download_clinvar.sh)
+data/*
+!data/README.md
+
+# Ad-hoc reports (curated examples live in examples/)
+reports/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+.DS_Store

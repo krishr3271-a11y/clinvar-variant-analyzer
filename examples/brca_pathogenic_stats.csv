@@ -1,0 +1,69 @@
+metric,category,value
+records,,9850
+alleles,,9850
+snv_count,,2374
+indel_count,,7430
+variant_type,SNV,2374
+variant_type,INSERTION,2278
+variant_type,DELETION,4734
+variant_type,MNV,44
+variant_type,COMPLEX,418
+variant_type,SYMBOLIC,0
+variant_type,NO_ALT,2
+transitions,,618
+transversions,,1755
+ti_tv_ratio,,0.352
+substitution,A>C,120
+substitution,A>G,90
+substitution,A>T,281
+substitution,C>A,344
+substitution,C>G,172
+substitution,C>T,245
+substitution,G>A,214
+substitution,G>C,110
+substitution,G>T,321
+substitution,T>A,260
+substitution,T>C,69
+substitution,T>G,147
+af_bin,< 0.01% (ultra-rare),144
+af_bin,0.01–0.1%,2
+af_bin,0.1–1% (rare),0
+af_bin,1–5% (low frequency),0
+af_bin,5–50% (common),0
+af_bin,≥ 50%,0
+af_bin,No AF data,9704
+mean_af,,0.000020
+mean_qual,,NA
+clinical_significance,Pathogenic,8596
+clinical_significance,Likely pathogenic,657
+clinical_significance,Pathogenic/Likely pathogenic,597
+review_stars,0,282
+review_stars,1,2959
+review_stars,2,1593
+review_stars,3,5016
+review_stars,4,0
+gene,BRCA2,5714
+gene,BRCA1,4136
+gene,LOC126862571,620
+gene,LOC106721785,5
+gene,LOC111589215,1
+gene,LOC112163653,1
+gene,LOC130009523,1
+gene,ZAR1L,1
+molecular_consequence,frameshift_variant,6588
+molecular_consequence,intron_variant,3510
+molecular_consequence,non-coding_transcript_variant,2277
+molecular_consequence,nonsense,2236
+molecular_consequence,splice_donor_variant,385
+molecular_consequence,missense_variant,376
+molecular_consequence,splice_acceptor_variant,362
+molecular_consequence,5_prime_UTR_variant,245
+molecular_consequence,3_prime_UTR_variant,96
+molecular_consequence,initiator_codon_variant,32
+molecular_consequence,inframe_indel,25
+molecular_consequence,synonymous_variant,18
+molecular_consequence,inframe_deletion,17
+molecular_consequence,inframe_insertion,17
+molecular_consequence,stop_lost,9
+chromosome,13,5714
+chromosome,17,4136

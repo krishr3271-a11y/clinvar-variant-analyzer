@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build and test",
+      "type": "shell",
+      "command": "./build.sh test",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$javac"
+    },
+    {
+      "label": "Download ClinVar",
+      "type": "shell",
+      "command": "scripts/download_clinvar.sh",
+      "problemMatcher": []
+    },
+    {
+      "label": "Regenerate example reports",
+      "type": "shell",
+      "command": "scripts/run_examples.sh",
+      "problemMatcher": []
+    }
+  ]
+}
