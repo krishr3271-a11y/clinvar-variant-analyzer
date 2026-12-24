@@ -15,6 +15,6 @@ jobs:
           java-version: "17"
           cache: maven
       - name: Build and test
-        run: mvn -B package
+        run: ./mvnw -B package
       - name: Smoke test on the test fixture
         run: java -jar target/vcf-analyzer.jar -i src/test/resources/test.vcf -g BRCA1,BRCA2 -s pathogenic,likely_pathogenic

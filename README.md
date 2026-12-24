@@ -1,5 +1,9 @@
 # vcf-analyzer: ClinVar variant analysis in Java
 
+[![CI](https://github.com/krishr3271-a11y/clinvar-variant-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/krishr3271-a11y/clinvar-variant-analyzer/actions/workflows/ci.yml)
+![Java 17+](https://img.shields.io/badge/Java-17%2B-blue)
+![License: MIT](https://img.shields.io/badge/License-MIT-green)
+
 A command-line tool that streams a VCF file (ClinVar, 1000 Genomes, or any VCF 4.x),
 filters variants by gene, clinical significance, review status, quality, region, type and
 allele frequency, computes summary statistics, and writes CSV and HTML reports.
@@ -49,20 +53,40 @@ What the numbers show:
 | [`cancer_panel_expert_reviewed.html`](examples/cancer_panel_expert_reviewed.html) | 14 hereditary-cancer genes, pathogenic calls with ≥ 3★ review (6,784 records) |
 | [`clinvar_overview.html`](examples/clinvar_overview.html) | Whole-file summary: 4.6 M records, 93% SNVs, Ti/Tv 1.68 |
 
-GitHub shows HTML files as source. To view a report, download it, or open it in VS Code
-with the Live Preview extension, or use the `htmlpreview.github.io` link for your repo.
+GitHub shows HTML files as source code. To see a report as a web page, open
+[brca_pathogenic.html in the browser](https://htmlpreview.github.io/?https://github.com/krishr3271-a11y/clinvar-variant-analyzer/blob/main/examples/brca_pathogenic.html),
+or download the file and open it locally.
 
 ## Quick start
 
-Requirements: JDK 17 or newer. Maven is optional.
+The only requirement is a JDK, version 17 or newer (`java -version` to check).
+Maven does not need to be installed: the included Maven Wrapper downloads it on first use.
+
+**Option 1: download and run, no build.** Get `vcf-analyzer.jar` from the
+[latest release](https://github.com/krishr3271-a11y/clinvar-variant-analyzer/releases/latest), then:
 
 ```bash
-./build.sh test                  # build target/vcf-analyzer.jar and run the unit tests
+java -jar vcf-analyzer.jar -i clinvar.vcf.gz -g BRCA1,BRCA2 -s pathogenic,likely_pathogenic --html brca.html
+```
+
+**Option 2: build from source.**
+
+```bash
+git clone https://github.com/krishr3271-a11y/clinvar-variant-analyzer.git
+cd clinvar-variant-analyzer
+./mvnw package                   # Windows: mvnw.cmd package
+                                 # compiles, runs the 20 tests, writes target/vcf-analyzer.jar
 scripts/download_clinvar.sh      # fetch ClinVar GRCh38 into data/ (~200 MB, checksum-verified)
 scripts/run_examples.sh          # regenerate everything in examples/
 ```
 
-With Maven: `mvn package` builds the same `target/vcf-analyzer.jar` and runs the tests.
+To try it without downloading ClinVar, run it on the small test file:
+
+```bash
+java -jar target/vcf-analyzer.jar -i src/test/resources/test.vcf --html reports/test.html
+```
+
+`./build.sh test` is an alternative build that uses only `javac` (macOS and Linux).
 
 ## Usage
 
@@ -111,6 +135,34 @@ java -jar target/vcf-analyzer.jar -i data/1kg_chr17.vcf.gz --region chr17:430442
 # Read from a pipe
 zcat data/clinvar.vcf.gz | java -jar target/vcf-analyzer.jar -i - -g CFTR -s pathogenic
 ```
+
+## Project structure
+
+```
+clinvar-variant-analyzer/
+├── src/main/java/org/vcfanalyzer/   the tool itself (10 classes, described under "How it works")
+├── src/test/java/org/vcfanalyzer/   JUnit 5 unit tests
+├── src/test/resources/test.vcf      small synthetic VCF the tests run against
+├── examples/                        reports generated from the real ClinVar release
+├── scripts/
+│   ├── download_clinvar.sh          downloads ClinVar from NCBI into data/ and verifies the checksum
+│   └── run_examples.sh              rebuilds every report in examples/
+├── data/                            input VCFs go here (not committed: ClinVar is 200 MB)
+├── pom.xml                          Maven build: Java version, JUnit dependency, runnable-jar setup
+├── mvnw, mvnw.cmd, .mvn/            Maven Wrapper: builds with Maven without installing it
+├── build.sh                         alternative build using only javac (macOS/Linux)
+├── .github/workflows/ci.yml         GitHub Actions: builds and runs the tests on every push
+├── .vscode/                         VS Code run configurations, tasks and recommended extensions
+├── .gitignore                       keeps build output and large data files out of git
+└── LICENSE                          MIT license
+```
+
+| Test class | What it checks |
+|---|---|
+| `VcfReaderTest` | Header and record parsing, gzip input, multi-allelic AF, percent-decoding, rejecting non-VCF input |
+| `VariantTypeTest` | SNV / insertion / deletion / MNV / complex / symbolic classification; transitions vs transversions |
+| `ClinVarTermsTest` | Compound CLNSIG matching, user-term aliases (`vus`, `conflicting`), review-star mapping |
+| `FilterAndStatsTest` | Every filter, every summary statistic against hand-computed values, and an end-to-end run that writes all three reports |
 
 ## How it works
 
@@ -161,7 +213,7 @@ VcfReader ──► VariantFilter ──► SummaryStats ──► console summa
 
 ## Tests
 
-`./build.sh test` (or `mvn test`) runs 20 JUnit 5 tests against a small synthetic VCF in
+`./mvnw test` (or `./build.sh test`) runs 20 JUnit 5 tests against a small synthetic VCF in
 [`src/test/resources/test.vcf`](src/test/resources/test.vcf), written to cover the edge
 cases: compound CLNSIG values, multi-gene GENEINFO, multi-allelic sites with per-allele AF,
 symbolic alleles, `chr` prefixes, gzip input and a malformed line. GitHub Actions runs them

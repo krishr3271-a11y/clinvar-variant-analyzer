@@ -2,10 +2,17 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Build and test",
+      "label": "Build and test (Maven Wrapper)",
+      "type": "shell",
+      "command": "./mvnw package",
+      "windows": { "command": ".\\mvnw.cmd package" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build and test (javac only)",
       "type": "shell",
       "command": "./build.sh test",
-      "group": { "kind": "build", "isDefault": true },
       "problemMatcher": "$javac"
     },
     {
