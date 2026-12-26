@@ -45,6 +45,8 @@ public final class CliOptions {
             "      --title TEXT         report title (default: built from the filters)",
             "      --max-html-rows N    variant rows shown in the HTML table (default 2000)",
             "      --top N              rows in 'top genes' and similar tables (default 15)",
+            "",
+            "Run with no arguments, or with --gui, to open the graphical interface.",
             "  -h, --help               show this help");
 
     Path input;

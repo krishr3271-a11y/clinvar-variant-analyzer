@@ -1,6 +1,8 @@
 package org.vcfanalyzer;
 
+import java.awt.GraphicsEnvironment;
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
@@ -8,21 +10,34 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Command-line entry point: stream a VCF, filter it, accumulate statistics, write reports.
+ * Entry point: stream a VCF, filter it, accumulate statistics, write reports.
  *
  * <pre>
  * java -jar vcf-analyzer.jar -i clinvar.vcf.gz -g BRCA1,BRCA2 -s pathogenic,likely_pathogenic \
  *      --csv reports/brca.csv --html reports/brca.html
  * </pre>
+ *
+ * With no arguments (or {@code --gui}) it opens the graphical interface, {@link AnalyzerGui}.
  */
 public final class VcfAnalyzer {
 
     private static final long PROGRESS_EVERY = 1_000_000;
+    private static final long CANCEL_CHECK_EVERY = 10_000;
 
     private VcfAnalyzer() {
     }
 
     public static void main(String[] args) {
+        boolean guiRequested = args.length == 1 && "--gui".equals(args[0]);
+        if ((args.length == 0 || guiRequested) && !GraphicsEnvironment.isHeadless()) {
+            AnalyzerGui.launch();
+            return;
+        }
+        if (guiRequested) {
+            System.err.println("error: --gui needs a display; this Java runs headless");
+            System.exit(2);
+            return;
+        }
         CliOptions o;
         try {
             o = CliOptions.parse(args);
@@ -46,6 +61,15 @@ public final class VcfAnalyzer {
     }
 
     static void run(CliOptions o, PrintStream out) throws IOException {
+        run(o, out, System.err);
+    }
+
+    /**
+     * Runs one analysis. Results go to {@code out}, progress lines to {@code progress}.
+     * Interrupting the calling thread stops the scan with an {@link InterruptedIOException};
+     * the GUI uses this for its Cancel button.
+     */
+    static void run(CliOptions o, PrintStream out, PrintStream progress) throws IOException {
         long started = System.nanoTime();
         VariantFilter filter = VariantFilter.from(o);
         SummaryStats stats = new SummaryStats(o.afFields);
@@ -62,8 +86,11 @@ public final class VcfAnalyzer {
             Variant v;
             while ((v = reader.next()) != null) {
                 scanned++;
+                if (scanned % CANCEL_CHECK_EVERY == 0 && Thread.currentThread().isInterrupted()) {
+                    throw new InterruptedIOException("cancelled after " + scanned + " records");
+                }
                 if (scanned % PROGRESS_EVERY == 0) {
-                    System.err.printf(Locale.ROOT, "  ... %,d records scanned, %,d matched%n", scanned, matched);
+                    progress.printf(Locale.ROOT, "  ... %,d records scanned, %,d matched%n", scanned, matched);
                 }
                 if (!filter.test(v)) {
                     continue;

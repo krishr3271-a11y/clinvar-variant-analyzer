@@ -3,6 +3,14 @@
   "configurations": [
     {
       "type": "java",
+      "name": "Graphical interface",
+      "request": "launch",
+      "mainClass": "org.vcfanalyzer.VcfAnalyzer",
+      "vmArgs": "-Xmx1g",
+      "args": "--gui"
+    },
+    {
+      "type": "java",
       "name": "BRCA1/2 pathogenic (ClinVar)",
       "request": "launch",
       "mainClass": "org.vcfanalyzer.VcfAnalyzer",

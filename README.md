@@ -88,6 +88,19 @@ java -jar target/vcf-analyzer.jar -i src/test/resources/test.vcf --html reports/
 
 `./build.sh test` is an alternative build that uses only `javac` (macOS and Linux).
 
+### Graphical interface
+
+Run the jar with no arguments (or double-click `vcf-analyzer.jar`) to open a window instead:
+
+```bash
+java -jar target/vcf-analyzer.jar          # or: java -jar target/vcf-analyzer.jar --gui
+```
+
+Choose a VCF file, set any filters, pick which reports to write, and press **Run analysis**.
+The summary appears in the window, and **Open HTML report** opens the report in your browser.
+The window shows the equivalent command line at the top of the results, so a run can be
+repeated from a script. The GUI uses Swing, which comes with Java, so it adds no dependencies.
+
 ## Usage
 
 ```
@@ -119,6 +132,8 @@ Outputs:
       --title TEXT         report title (default: built from the filters)
       --max-html-rows N    variant rows shown in the HTML table (default 2000)
       --top N              rows in 'top genes' and similar tables (default 15)
+
+Run with no arguments, or with --gui, to open the graphical interface.
 ```
 
 More examples:
@@ -140,7 +155,7 @@ zcat data/clinvar.vcf.gz | java -jar target/vcf-analyzer.jar -i - -g CFTR -s pat
 
 ```
 clinvar-variant-analyzer/
-├── src/main/java/org/vcfanalyzer/   the tool itself (10 classes, described under "How it works")
+├── src/main/java/org/vcfanalyzer/   the tool itself (11 classes, described under "How it works")
 ├── src/test/java/org/vcfanalyzer/   JUnit 5 unit tests
 ├── src/test/resources/test.vcf      small synthetic VCF the tests run against
 ├── examples/                        reports generated from the real ClinVar release
@@ -180,6 +195,8 @@ VcfReader ──► VariantFilter ──► SummaryStats ──► console summa
 | `ClinVarTerms` | Splits compound CLNSIG values (`Pathogenic/Likely_pathogenic\|risk_factor`) into terms. Maps CLNREVSTAT to ClinVar's 0–4 gold stars. |
 | `VariantFilter` | Combines the active filters into one predicate, with cheap positional checks first. |
 | `SummaryStats` | Counts in a single pass, so memory use stays constant: type counts, Ti/Tv, the 12 substitution classes, AF bins, significance, genes, consequences, review stars, chromosomes. |
+| `VcfAnalyzer` / `CliOptions` | Entry point and argument parsing. With no arguments, `VcfAnalyzer` opens the GUI instead. |
+| `AnalyzerGui` | Swing window. Turns the form into the same arguments the command line takes and parses them with `CliOptions`, so both behave identically. Runs the analysis on a background thread with a Cancel button. |
 | `CsvReportWriter` / `HtmlReportWriter` | RFC 4180 CSV. The HTML is self-contained (no external assets) with light and dark themes, row search and column sorting. |
 
 ### Definitions
