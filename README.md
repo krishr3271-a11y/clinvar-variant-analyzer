@@ -167,6 +167,7 @@ clinvar-variant-analyzer/
 ├── mvnw, mvnw.cmd, .mvn/            Maven Wrapper: builds with Maven without installing it
 ├── build.sh                         alternative build using only javac (macOS/Linux)
 ├── .github/workflows/ci.yml         GitHub Actions: builds and runs the tests on every push
+├── .github/workflows/release.yml    GitHub Actions: publishes a release with the jar when a version tag is pushed
 ├── .vscode/                         VS Code run configurations, tasks and recommended extensions
 ├── .gitignore                       keeps build output and large data files out of git
 └── LICENSE                          MIT license
@@ -235,6 +236,19 @@ VcfReader ──► VariantFilter ──► SummaryStats ──► console summa
 cases: compound CLNSIG values, multi-gene GENEINFO, multi-allelic sites with per-allele AF,
 symbolic alleles, `chr` prefixes, gzip input and a malformed line. GitHub Actions runs them
 on every push.
+
+## Releases
+
+Pushing a version tag publishes a GitHub release with the runnable jar attached. The tag
+must match the `<version>` in `pom.xml`:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+For a later release, change the version in `pom.xml` first (for example to `1.1.0`), commit,
+then tag `v1.1.0`.
 
 ## Data
 

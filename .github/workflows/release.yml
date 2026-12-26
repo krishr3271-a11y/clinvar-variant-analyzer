@@ -1,0 +1,60 @@
+name: Release
+
+# Publishes a GitHub release with the runnable jar whenever a version tag is pushed:
+#   git tag v1.0.0 && git push origin v1.0.0
+# The tag must match the <version> in pom.xml (tag v1.0.0 = version 1.0.0).
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Check the tag matches pom.xml
+        run: |
+          POM_VERSION=$(./mvnw -B -q help:evaluate -Dexpression=project.version -DforceStdout)
+          if [ "v${POM_VERSION}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match pom.xml version ${POM_VERSION}" >&2
+            exit 1
+          fi
+
+      - name: Build and test
+        run: ./mvnw -B package
+
+      - name: Smoke test on the test fixture
+        run: java -jar target/vcf-analyzer.jar -i src/test/resources/test.vcf -g BRCA1,BRCA2 -s pathogenic,likely_pathogenic
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'EOF'
+          ## How to run
+
+          Needs Java 17 or newer (`java -version` to check). Download `vcf-analyzer.jar` below, then:
+
+          - **Graphical interface:** double-click the jar, or run `java -jar vcf-analyzer.jar`.
+            On macOS, if it is blocked as coming from an unidentified developer, right-click it,
+            choose **Open**, and confirm once.
+          - **Command line:** `java -jar vcf-analyzer.jar -i clinvar.vcf.gz -g BRCA1,BRCA2 -s pathogenic,likely_pathogenic --html brca.html`
+
+          ClinVar is not included: download it from NCBI, or run `scripts/download_clinvar.sh`
+          from a copy of the repository. Any VCF file works.
+          EOF
+          gh release create "${GITHUB_REF_NAME}" target/vcf-analyzer.jar \
+            --title "vcf-analyzer ${GITHUB_REF_NAME}" \
+            --notes-file notes.md \
+            --generate-notes
